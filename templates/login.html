@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{# Estende o layout principal da aplicação #}
+
+{% block title %}Login{% endblock %}
+{# Define o título da aba como "Login" #}
+
+{% block content %}
+{# Início do conteúdo específico desta página #}
+
+<div class="row justify-content-center">
+   {# Cria uma linha centralizada no Bootstrap #}
+
+   <div class="col-md-5">
+       {# Define que o formulário terá largura média (5 colunas) no desktop #}
+
+       <div class="card shadow-sm">
+           {# Card do Bootstrap com sombra leve para destaque visual #}
+
+           <div class="card-body">
+               {# Área interna do card #}
+
+               <h3 class="text-center mb-4">Login</h3>
+               {# Título centralizado com margem inferior #}
+
+               <form method="POST">
+                   {# O método POST envia dados para validação no backend #}
+
+                   {% csrf_token %}
+                   {# Token obrigatório para segurança contra ataques CSRF #}
+
+                   <div class="mb-3">
+                       {# Grupo do campo de email com margem inferior #}
+
+                       <label>Email</label>
+                       {# Rótulo do campo #}
+
+                       <input type="email" name="email" class="form-control">
+                       {# Campo do tipo email; o Django receberá como request.POST['email'] #}
+                   </div>
+
+                   <div class="mb-3">
+                       <label>Senha</label>
+                       {# Rótulo do campo de senha #}
+
+                       <input type="password" name="senha" class="form-control">
+                       {# Campo de senha, ocultando os caracteres digitados #}
+                   </div>
+
+                   <button class="btn btn-rosa w-100" type="submit">Entrar</button>
+                   {# Botão estilizado que envia o formulário para autenticação #}
+               </form>
+
+               <p class="mt-3 text-center">
+                   {# Texto abaixo do form com margem superior #}
+
+                   Não tem conta?
+                   <a href="/registrar/">Cadastrar aqui</a>
+                   {# Link para página de registro de novos usuários #}
+               </p>
+
+               {% if erro %}
+               {# Se a view enviar uma variável 'erro', ela será exibida #}
+
+               <div class="alert alert-danger mt-2">{{ erro }}</div>
+               {# Caixa de alerta Bootstrap mostrando a mensagem de erro #}
+               {% endif %}
+           </div>
+       </div>
+   </div>
+</div>
+
+{% endblock %}
+{# Finaliza o bloco de conteúdo #}

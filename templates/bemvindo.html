@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!-- Indica que o documento usa HTML5 -->
+
+<html>
+<head>
+ <meta charset="UTF-8">
+ <!-- Permite acentos e caracteres especiais -->
+
+ <title>Bem-vind@!</title>
+ <!-- Título da aba do navegador -->
+
+ <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+ <!-- Importa o Bootstrap 5 para estilização rápida -->
+
+ <style>
+     .btn-rosa {
+         background-color: #b46a84;   /* Cor personalizada do botão */
+         color: white;
+     }
+     .btn-rosa:hover {
+         background-color: #b46a84;   /* Mantém a cor ao passar o mouse */
+         color: white;
+     }
+     .texto-rosa {
+         color: #b46a84;              /* Cor personalizada para textos */
+     }
+ </style>
+</head>
+
+<body class="bg-light">
+<!-- Define o fundo da página como cinza claro (classe do Bootstrap) -->
+
+<div class="container d-flex flex-column justify-content-center align-items-center" style="height: 100vh;">
+   <!-- Área centralizada vertical e horizontalmente usando flexbox -->
+   <!-- height: 100vh faz a div ocupar a tela inteira -->
+
+   <div class="card shadow p-4 text-center" style="max-width: 400px; width: 100%;">
+       <!-- Cartão estilizado com sombra, padding e centralização -->
+       <!-- max-width limita a largura a 400px -->
+
+       <h2 class="mb-3">Bem-vind@!</h2>
+       <!-- Mensagem principal da página -->
+
+       <h4 class="texto-rosa mb-4">{{ usuario.nome }}!</h4>
+       <!-- Mostra dinamicamente o nome do usuário logado -->
+       <!-- {{ usuario.nome }} vem do contexto enviado pela view -->
+
+       <a href="/listar/" class="btn btn-rosa w-100">
+           <!-- Botão que leva para a página de listagem de usuários -->
+           Ver usuários cadastrados
+       </a>
+   </div>
+</div>
+
+</body>
+</html>

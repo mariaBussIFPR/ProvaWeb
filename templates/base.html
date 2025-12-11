@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<!-- Declaração que indica que o documento é HTML5 -->
+
+<html lang="pt-br">
+<!-- Define o idioma da página como português do Brasil -->
+
+<head>
+    <meta charset="UTF-8">
+    <!-- Define a codificação para permitir acentos e caracteres especiais -->
+
+    <title>{% block title %}{% endblock %}</title>
+    <!-- Bloco que permite que páginas filhas definam seu próprio título -->
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Importa o Bootstrap 5 via CDN para usar estilos e componentes prontos -->
+
+    <style>
+        /* Sidebar moderna */
+        .sidebar {
+            width: 240px;                 /* Largura fixa da barra lateral */
+            height: 100vh;                /* Ocupa 100% da altura da tela */
+            position: fixed;              /* Fixa no lado da tela */
+            top: 0;                       /* Encostada no topo */
+            left: 0;                      /* Encostada à esquerda */
+            background: #a54f7a;          /* Cor de fundo lilás/rosa */
+            padding-top: 40px;            /* Espaço interno superior */
+            color: white;                 /* Cor do texto */
+            box-shadow: 3px 0 10px rgba(0,0,0,0.1); /* Sombra leve */
+        }
+
+        .sidebar a {
+            color: white;                 /* Links em branco */
+            text-decoration: none;        /* Remove o sublinhado */
+            display: block;               /* Ocupa uma linha inteira */
+            padding: 12px 25px;           /* Espaçamento interno */
+            font-size: 17px;              /* Tamanho da fonte */
+            transition: background 0.2s;  /* Animação ao passar o mouse */
+        }
+
+        .sidebar a:hover {
+            background: rgba(255,255,255,0.15);
+            /* Efeito de cor ao passar o mouse */
+        }
+
+        /* Área principal */
+        .main {
+            margin-left: 240px;           /* Afasta o conteúdo para não ficar atrás da sidebar */
+            padding: 30px;                /* Espaço interno */
+            background: #f7f7f9;          /* Fundo claro */
+            min-height: 100vh;            /* Garante altura mínima da tela toda */
+        }
+
+        /* Títulos */
+        .page-title {
+            font-weight: bold;            /* Negrito */
+            color: #a54f7a;               /* Cor lilás */
+            border-left: 6px solid #a54f7a; /* Barra decorativa à esquerda */
+            padding-left: 10px;            /* Espaço entre barra e texto */
+            margin-bottom: 25px;           /* Espaçamento inferior */
+            font-size: 26px;               /* Tamanho da fonte */
+        }
+
+        /* Botões personalizados */
+        .btn-rosa {
+            background-color: #a54f7a;     /* Cor do botão */
+            color: #ffffff;                /* Texto branco */
+        }
+        .btn-rosa:hover {
+            background-color: #a54f7a;     /* Mantém mesma cor ao passar mouse */
+            color: #ffffff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR NOVA -->
+    <div class="sidebar">
+        <!-- Menu lateral fixo -->
+
+        <h4 class="text-center mb-4">Sistema</h4>
+        <!-- Título da sidebar -->
+
+        <a href="/login/">Login</a>
+        <!-- Link para a página de login -->
+
+        <a href="/registrar/">Registrar</a>
+        <!-- Link para página de cadastro -->
+
+        <a href="/listar/">Usuários</a>
+        <!-- Link para listagem de usuários -->
+    </div>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <div class="main">
+        <!-- Área onde o conteúdo de cada página será exibido -->
+
+        {% block content %}
+        {% endblock %}
+        <!-- Bloco onde páginas filhas vão inserir conteúdo -->
+    </div>
+
+</body>
+</html>

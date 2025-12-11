@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+<!-- Indica que este template usa base.html como layout principal -->
+<!-- Tudo que estiver nos blocks será inserido nos blocks da base -->
+
+{% block title %}Editar Usuário{% endblock %}
+<!-- Define o título da página que aparecerá na aba do navegador -->
+
+{% block content %}
+<!-- Início do conteúdo principal que será inserido dentro da área 'main' da base -->
+
+<div class="row justify-content-center">
+    <!-- Cria uma linha Bootstrap e centraliza o conteúdo horizontalmente -->
+
+    <div class="col-md-6">
+        <!-- Define que o conteúdo ocupa 6 colunas (metade da tela) em dispositivos médios ou maiores -->
+
+        <div class="card shadow-sm border-0">
+            <!-- Um cartão Bootstrap com leve sombra e sem borda -->
+
+            <div class="card-header rosa-card">
+                <!-- Cabeçalho do cartão (pode estar estilizado via CSS) -->
+                <h4 class="m-0">Editar Usuário</h4>
+                <!-- Título do formulário, sem margem -->
+            </div>
+
+            <div class="card-body">
+                <!-- Corpo do cartão onde fica o formulário -->
+
+                <form method="POST">
+                    <!-- Formulário enviado via método POST (para editar os dados) -->
+
+                    {% csrf_token %}
+                    <!-- Token de segurança obrigatório no Django para evitar ataques CSRF -->
+
+                    <div class="mb-3">
+                        <!-- Grupo de entrada de texto com margem inferior -->
+
+                        <label class="form-label">Nome</label>
+                        <!-- Rótulo do campo -->
+
+                        <input type="text" class="form-control" name="nome" value="{{ usuario.nome }}" required>
+                        <!-- Campo de texto preenchido automaticamente com o nome atual do usuário -->
+                        <!-- nome="nome" faz o campo ser enviado para a view -->
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" name="email" value="{{ usuario.email }}" required>
+                        <!-- Campo de e-mail preenchido com o email do usuário -->
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Senha</label>
+                        <input type="password" class="form-control" name="senha" value="{{ usuario.senha }}" required>
+                        <!-- Campo de senha, já preenchido com a senha atual -->
+                        <!-- Obs: como está em texto puro no banco, ele aparece aqui -->
+                    </div>
+
+                    <button type="submit" class="btn btn-rosa w-100">
+                        <!-- Botão que envia o formulário -->
+                        Salvar Alterações
+                    </button>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
+<!-- Fim do conteúdo principal -->
